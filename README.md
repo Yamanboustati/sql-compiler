@@ -61,7 +61,7 @@ The main demonstration is implemented in `ast_main.py`. It includes built-in SQL
 - **ANTLR Python Runtime 4.13.2** — Runtime dependency required by the generated Python lexer and parser.
 - **Abstract Syntax Tree (AST)** — Tree-based representation of parsed SQL statements.
 
-The generated Python files identify ANTLR version `4.13.2`. The repository does not currently include a `requirements.txt`, `pyproject.toml`, or a declared minimum Python version.
+The generated Python files identify ANTLR version `4.13.2`. The runtime dependency is listed in `requirements.txt`; there is no declared minimum Python version and no `pyproject.toml`.
 
 ## Requirements
 
@@ -76,8 +76,8 @@ The generated lexer and parser are already included in the repository, so the AN
 Clone the repository:
 
 ```bash
-git clone https://github.com/fourth-year-team/sql_compiler.git
-cd sql_compiler
+git clone https://github.com/Yamanboustati/sql-compiler.git
+cd sql-compiler
 ```
 
 ### Create a virtual environment (recommended)
@@ -98,11 +98,11 @@ On Linux or macOS:
 source .venv/bin/activate
 ```
 
-### Install the required runtime
+### Install the dependencies
 
 ```bash
 python -m pip install --upgrade pip
-python -m pip install antlr4-python3-runtime==4.13.2
+python -m pip install -r requirements.txt
 ```
 
 No environment variables, API keys, or database credentials are required.
@@ -146,8 +146,9 @@ This file contains sample SQL statements for inspecting the grammar and testing 
 ## Project Structure
 
 ```text
-sql_compiler/
+sql-compiler/
 │
+├── requirements.txt          # antlr4-python3-runtime==4.13.2
 ├── SqlLexer.g4              # Lexer grammar definition
 ├── SqlParser.g4             # Parser grammar definition
 │
@@ -183,5 +184,4 @@ sql_compiler/
 - SQL dialect support is limited to the syntax represented in the grammar and AST implementation.
 - The grammar and AST visitor are maintained separately, so adding new syntax may require updates to both.
 - No semantic analysis, database schema validation, or query optimization stage is implemented.
-- The repository does not currently include a dependency manifest or a declared Python version.
 - The parser scripts provide predefined examples, but there is no configured automated testing framework or comprehensive project-specific test suite.

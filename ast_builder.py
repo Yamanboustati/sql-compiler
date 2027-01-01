@@ -4,6 +4,20 @@ from ast_nodes import *
 class ASTBuilderVisitor(SqlParserVisitor):
     """AST Builder Visitor that extends SqlParserVisitor to construct AST nodes."""
 
+    def visitChildren(self, ctx):
+        """Dispatch a rule context to its own visitXxx method.
+
+        The generated contexts call ``visitor.visitChildren(self)`` from
+        ``accept()``, so without this dispatch ``self.visit(node)`` would
+        never reach the visitXxx methods below.
+        """
+        name = type(ctx).__name__
+        if name.endswith("Context"):
+            method = getattr(self, "visit" + name[:-len("Context")], None)
+            if method is not None:
+                return method(ctx)
+        return super().visitChildren(ctx)
+
     # =========================================================================
     # ROOT AND SCRIPT
     # =========================================================================

@@ -130,7 +130,7 @@ OR (salary BETWEEN 1000 AND 2000 AND NOT salary = 1500);
     "Multiple Statements & GO": """
    SELECT *
 FROM EmployeeMaster
-WHERE EmployeeName LIKE 'A\_%' ESCAPE '\'
+WHERE EmployeeName LIKE 'A\\_%' ESCAPE '\'
   OR EmployeeName LIKE '%[_]%';
 
     """,

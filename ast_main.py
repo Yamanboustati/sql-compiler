@@ -19,6 +19,11 @@ from SqlParser import SqlParser
 from ast_builder import ASTBuilderVisitor
 import sys
 
+# Windows consoles often default to a legacy code page; make sure the status
+# symbols below never crash the demo with UnicodeEncodeError.
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
 class MyErrorListener(ErrorListener):
     """Custom error listener for parsing errors."""
     def __init__(self):
